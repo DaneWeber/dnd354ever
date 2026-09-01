@@ -1,0 +1,197 @@
+# Fiendish Codex II: Tyrants of the Nine Hells
+
+## Contents
+
+- Preface
+- Introduction
+- Chapter 1: All about Devils
+  - The Economy of Hell
+  - Promotion and Demotion
+  - Soul Harvesting
+  - The Blood War
+  - Devils as Monsters
+  - Devils and Demons
+  - A DM's Guide to Devils
+  - Mortals and Devils
+  - Corrupt Acts
+- Chapter 2: The Nine Hells
+  - Layer 1: Avernus
+    - The Lord of Avernus
+    - Important Locations
+      - The Bronze Citadel
+      - Darkspine
+      - The Maggot Pit
+      - River Styx
+    - Divine Realms
+      - Draukari
+      - Tiamat’s Fortress
+      - Avernus Encounters
+  - Layer 2: Dis
+    - The Lord of Dis
+    - Important Locations
+      - The City of Dis
+      - The Iron Tower
+      - The Garden of Delights
+      - Mentiri
+    - Divine Realms
+      - God Street
+      - Dis Encounters
+  - Layer 3: Minauros
+    - The Lord of Minauros
+    - Important Locations
+      - The Sinking City
+      - Jangling Hiter
+      - Labyrinth of Truths
+    - Divine Realms
+      - Aeaea, Realm of Hecate
+      - Minauros Encounters
+  - Layer 4: Phlegethos
+    - The Lords of Phlegethos
+    - Important Locations
+      - Fierna’s Palace
+      - The Pit of Flame
+      - Abriymoch
+    - Magical Location: The Shriver
+      - Phlegethos Encounters
+  - Layer 5: Stygia
+    - The Lord of Stygia
+    - Important Locations
+      - Tantlin
+      - The Tomb of Levistus
+      - Duelist’s Chasm
+      - Hall of the Vanquished
+    - Magical Location: Pillar of Geryon
+    - Divine Realms
+      - Ankhwugaht, the Realm of Set
+      - Sheyruushk, the Realm of Sekolah
+      - Stygia Encounters
+  - Layer 6: Malbolge
+    - The Lord of Malbolge
+    - Important Locations
+      - Ossiea, Fortress of Glasya
+      - Hair Forest
+      - Hag’s Innards
+      - The Birthing Pit
+      - Lakes of Bile
+      - Ribcage Mountains
+      - Tower of Pain
+      - Malbolge Encounters
+  - Layer 7: Maladomini
+    - The Lord of Maladomini
+    - Important Locations
+      - Malagard
+      - Palace of Filth
+      - The Carnival Eternal
+      - Offalion
+      - Grenpoli
+      - Maladomini Encounters
+  - Layer 8: Cania
+    - The Lord of Cania
+    - Important Locations
+      - Citadel of Mephistar
+      - Kintyre
+      - Nebulat
+      - Cania Encounters
+  - Layer 9: Nessus
+    - The Lord of Nessus
+    - Important Locations
+      - The Serpent’s Coil
+      - Other Gorges
+      - Forgotten Lake
+      - Malsheem
+      - Fortress Nessus
+    - Magical Location: Tabjari
+      - Nessus Encounters
+- Chapter 3: Game Rules
+    - New Race: Hellbred
+    - New Feats
+      - Devil-Touched Feats
+    - Divine Feats
+    - Feat Descriptions
+      - Brand of the Nine Hells
+      - Devil’s Aura
+      - Devil’s Favor
+      - Devil’s Flesh
+      - Devil’s Sight
+      - Devil’s Stamina
+      - Devil’s Tongue
+      - Dilate Aura
+      - Disrupting Spell
+      - Divine Censure
+      - Divine Defi ance
+      - Divine Justice
+      - Mark of Avernus
+      - Mark of Cania
+      - Mark of Dis
+      - Mark of Maladomini
+      - Mark of Malbolge
+      - Mark of Minauros
+      - Mark of Nessus
+      - Mark of Phlegethos
+      - Mark of Stygia
+      - Persistent Refusal
+      - Pious Defi ance
+      - Rapid Regeneration
+      - Supernatural Instincts
+      - Undo Resistance
+      - Vengeful Surge
+    - Prestige Classes
+      - Hellbreaker
+      - Hellfi re Warlock
+      - Hellreaver
+      - Soulguard
+    - New Spells
+    - Investiture Spells
+    - Spell Descriptions
+      - Denounce
+      - Devil’s Ego
+      - Devil’s Eye
+      - Hellfire
+      - Hellfire Storm
+      - Investiture of the Amnizu
+      - Investiture of the Barbed Devil
+      - Investiture of the Bearded Devil
+      - Investiture of the Chain Devil
+      - Investiture of the Erinyes
+      - Investiture of the Harvester Devil
+      - Investiture of the Hellfi re Engine
+      - Investiture of the Horned Devil
+      - Investiture of the Ice Devil
+      - Investiture of the Malebranche
+      - Investiture of the Narzugon
+      - Investiture of the Orthon
+      - Investiture of the Pit Fiend
+      - Investiture of the Spined Devil
+      - Investiture of the Steel Devil
+      - Righteous Exile
+- Chapter 4: Devils
+      - Abishai
+      - Amnizu
+      - Assassin Devil (Dogai)
+      - Ayperobos Swarm
+      - Harvester Devil (Falxugon)
+      - Hellfi re Engine
+      - Kalabon
+      - Legion Devil (Merregon)
+      - Malebranche
+      - Narzugon
+      - Nupperibo
+      - Orthon
+      - Paeliryon
+      - Pain Devil (Excruciarch)
+      - Pleasure Devil (Brachina)
+      - Spined Devil (Spinagon)
+      - Steel Devil (Bueroza)
+      - Xerfi lstyx
+- Chapter 5: The Lords of the Nine
+    - Archdevil Aspects
+      - Bel, Lord of the First
+      - Dispater, Lord of the Second
+      - Mammon, Lord of the Third
+      - Belial and Fierna, Lords of the Fourth
+      - Levistus, Lord of the Fifth
+      - Glasya, Lord of the Sixth
+      - Baalzebul, Lord of the Seventh
+      - Mephistopheles, Lord of the Eighth
+      - Asmodeus, Lord of the Ninth
+      - Appendix

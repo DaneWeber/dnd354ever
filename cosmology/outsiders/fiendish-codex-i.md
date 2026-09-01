@@ -1,0 +1,176 @@
+# Fiendish Codex I: Hordes of the Abyss
+
+## Contents
+
+- Chapter 1: Demonic Lore
+  - The Black Scrolls
+  - The Origins of Demons
+  - Physiology
+    - Basic Functions
+    - Dissection of a Dretch
+    - Demonic Life Cycles
+  - Demons on the Material Plane
+    - Getting There (or Here)
+  - Demonic Roles
+    - The Assassin
+    - The Brute
+    - The Corruptor
+    - The Manipulator
+    - The Overlord
+  - Demonic Possession
+    - Possessed Creatures
+    - Possessed Objects
+- Chapter 2: Demons
+    - Loumara Subtype
+    - Obyrith Subtype
+    - Tanar’ri Subtype
+  - Armanite
+  - Bar-lgura
+  - Broodswarm
+  - Bulezau
+  - Chasme
+  - Dybbuk
+  - Ekolid
+  - Goristro
+  - Guecubu
+  - Lilitu
+  - Mane
+  - Molydeus
+  - Nabassu
+  - Rutterkin
+  - Sibriex
+  - Yochlol
+- Chapter 3: Demon Lords
+  - Demonic Aspects
+    - Making Epic Demon Lords
+  - Baphomet
+  - Dagon
+  - Demogorgon
+  - Fraz-Urb’luu
+  - Graz’zt
+  - Juiblex
+  - Kostchtchie
+  - Malcanthet
+  - Obox-ob
+  - Orcus
+  - Pale Night
+  - Pazuzu
+  - Yeenoghu
+  - Zuggtmoy
+- Chapter 4: Trafficking with Demons
+  - Character Roles
+    - Prestige Class Options
+  - Feats
+    - Abyssal Heritor Feats
+    - Vile Feats
+    - Abyss-Bound Soul
+    - Blood War Conscript
+    - Chaotic Spell Recall
+    - Claws of the Beast
+    - Cloak of the Obyrith
+    - Dark Speech
+    - Demonic Conduit
+    - Demonic Skin
+    - Demonic Sneak Attack
+    - Demon Mastery
+    - Evil Brand
+    - Extract Demonic Essence
+    - Eyes of the Abyss
+    - Heart of the Nabassu
+    - Keeper of Forbidden Lore
+    - Ordered Chaos
+    - Otherworldly Countenance
+    - Poison Healer
+    - Poison Talons
+    - Precognitive Visions
+    - Primordial Scion
+    - Thrall to Demon
+    - Vestigial Wings
+  - Magic
+    - Bard Spells
+    - Blackguard Spells
+    - Cleric Spells
+    - Corruption Domain
+    - Demonic Domain
+    - Entropy Domain
+    - Fury Domain
+    - Ooze Domain
+    - Temptation Domain
+    - Druid Spell
+    - Paladin Spell
+    - Sorcerer/Wizard Spells
+  - New Spells
+    - Abyssal Frenzy
+    - Abyssal Frenzy, Mass
+    - Abyssal Rift
+    - Beckoning Call
+    - Befoul
+    - Demon Wings
+    - Demoncall
+    - Demonfl esh
+    - Despoil
+    - Embrace the Dark Chaos
+    - Exorcism
+    - Extract Gift
+    - Fiendish Clarity
+    - Inner Beauty
+    - Morality Undone
+    - Oozepuppet
+    - Pox
+    - Shun the Dark Chaos
+    - Slime Wave
+    - Soul Link
+    - Vision of Entropy
+  - The Black Cult of Ahm
+    - Joining the Black Cult of Ahm
+    - Playing a Black Cultist
+    - Black Cultists in the World
+    - Black Cult of Ahm Lore
+    - Black Cultists in the Game
+  - The Black Scrolls of Ahm
+    - Additional Black Scrolls
+- Chapter 5: Into the Abyss
+    - A History of the Abyss
+    - The Blood War
+  - Denizens of the Abyss
+    - Tanar’ri
+    - Obyriths
+    - Loumaras
+    - Mortals
+    - Petitioners
+    - Deities
+  - Getting around in the Abyss
+    - The Abyssian Ocean
+    - The Grand Abyss
+    - The Infi nite Staircase
+    - The Pits of Pazunia
+    - The River Styx
+    - Ships of Chaos
+    - Stable Gates
+  - Abyssal Planar Traits
+  - Abyssal Hazards and Terrain Features
+    - Cacklestorm (CR 2)
+    - Memory Fog (CR 4)
+    - Miasma Cloud (CR 5)
+    - Vacuum Gate (CR 7)
+    - Viper Tree (CR 3)
+  - Layer Descriptions
+  - Pazunia
+  - Azzagrat
+  - The Demonweb
+  - Thanatos
+  - The Grand Abyss
+  - Twelvetrees
+  - The Iron Wastes
+  - The Wells of Darkness
+  - The Gaping Maw
+  - Hollow’s Heart
+  - Shedaklah
+  - Yeenoghu’s Realm
+  - Androlynne
+  - Shendilavri
+  - The Endless Maze
+- Appendix I: Lords of the Abyss
+- Appendix II: Layers of the Abyss
+- Appendix III: Index of Demons
+    - Demons by CR
