@@ -8,7 +8,8 @@
 | Potion Belt | Sturdy leather belt with pockets shaped to hold potion vials. Holds six potions. | 1 gp | 1 lbs |
 | Potion Belt, Masterwork | Extremely well-made potion belt holds ten potions. | 60 gp | 1 lbs |
 | Potion Belt, Reinforced | Masterwork potion belt reinforced with padding and metal fittings to protect vials. | 100 gp | 2 lbs |
-| Vial Bandolier | Sturdy leather bandolier with pockets shaped to hold potion vials. Holds six vials. | 2 gp | 1 lbs |
+| Thurible | A metal censer suspended from chains, used for burning incense during religious ceremonies. | 5 gp | 2 lbs |
+| Vial Bandolier | Sturdy leather bandolier with pockets shaped to` hold potion vials. Holds six vials. | 2 gp | 1 lbs |
 | Vial Bandolier, Masterwork | Extremely well-made vial bandolier holds ten vials. | 90 gp | 1 lbs |
 | Vial Bandolier, Reinforced | Masterwork vial bandolier reinforced with padding and metal fittings to protect vials. | 150 gp | 2 lbs |
 
@@ -38,6 +39,13 @@
 
 **Potion Belt, Reinforced:** This masterwork potion belt is reinforced with padding and metal fittings to provide protection against breaking or crushing the vials when hit in the chest or falling prone (either immune or +4 on save).
 100 gp, 2 lbs. (source: Homebrew)
+
+## Thurible
+
+**Thurible:** A metal censer suspended from chains, used for burning incense during religious ceremonies. The chains allow it to be swung to disperse the smoke.
+
+An inhaled poison can be placed in the thurible to create a cloud of toxic smoke, creating a 20-foot radius emanation that lasts for 5 minutes.
+5 gp, 2 lbs. (source: Homebrew)
 
 ## Vial Bandolier
 
