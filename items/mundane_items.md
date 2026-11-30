@@ -44,7 +44,7 @@
 
 **Thurible:** A metal censer suspended from chains, used for burning incense during religious ceremonies. The chains allow it to be swung to disperse the smoke.
 
-An inhaled poison can be placed in the thurible to create a cloud of toxic smoke, creating a 20-foot radius emanation that lasts for 5 minutes.
+An inhaled poison can be placed in the thurible to create a cloud of toxic smoke, creating a 20-foot radius spread that lasts for 5 minutes.
 5 gp, 2 lbs. (source: Homebrew)
 
 ## Vial Bandolier
