@@ -1,0 +1,75 @@
+# Fiendish Codex III: Lords of Despair
+
+AI-Generated
+
+## Contents
+
+- Preface
+- Introduction
+- Chapter 1: All about Yugoloths
+  - The Nature of Yugoloths
+  - Yugoloth Society and Hierarchy
+  - The Mercenary Market
+  - Yugoloths and the Blood War
+  - Yugoloth Culture and Ideology
+  - Yugoloths on the Material Plane
+- Chapter 2: Yugoloth Strongholds
+  - The Crawling City
+  - Khin-Oin the Wasting Tower
+  - Tower Arcane
+  - Tower of Incarnate Pain
+  - The Loadstones of Misery
+  - City of Center
+- Chapter 3: Game Rules
+  - New Feats
+    - Yugoloth Heritage Feats
+    - Yugoloth-touched Feats
+  - Prestige Classes
+    - Yugoloth Pact-bearer
+    - Mercenary Knight
+    - Tower Keeper
+  - New Spells
+  - Spell Descriptions
+  - Yugoloth-Related Magic Items
+    - Gehennan Morghuth-Iron
+    - Pain Pit
+- Chapter 4: Yugoloths
+  - Lesser Yugoloths
+    - Mezzoloth
+    - Canoloth
+    - Piscoloth
+    - Skeroloth
+    - Echinoloth
+  - Greater Yugoloths
+    - Arcanoloth
+    - Marraenoloth
+    - Mycaloth
+    - Ultroloth
+  - Yagnoloth
+  - Specialized Variants
+    - Battleloths
+- Chapter 5: The Yugoloth Lords
+  - The General of Gehenna
+  - Mydianchlarus, the Oinoloth
+  - Baernaloths
+    - Apomps the Triple Aspected
+    - Daru Ib Shamiq
+    - The Demented
+  - Notable Altraloth Lords
+    - Anthraxus
+    - Bubonix
+    - Charon/Cerlix
+    - Cholerix
+    - Diptherius
+    - Taba
+    - Typhus
+    - Xengara the Fallen
+  - Other Unique Yugoloths
+    - Helekanalaith
+    - Larsdana Ap Neut
+    - A'kin
+    - Shemeshka the Marauder
+- Appendix I: Yugoloth Locations and Artifacts
+- Appendix II: Yugoloth Types and Subtypes
+- Appendix III: Index of Yugoloths
+  - Yugoloths by Challenge Rating
