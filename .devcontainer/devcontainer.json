@@ -3,16 +3,26 @@
 {
   "name": "Node.js & TypeScript",
   // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm"
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5-24-trixie",
 
   // Features to add to the dev container. More info: https://containers.dev/features.
-  // "features": {},
+	"features": {
+		"ghcr.io/devcontainers-extra/features/pnpm:2": {},
+		"ghcr.io/helpers4/devcontainer/pnpm-store:1": {}
+	},
+  "mounts": [
+		"source=dnd354ever-claude-config,target=/home/node/.claude,type=volume",
+		"source=dnd354ever-bashhistory,target=/commandhistory,type=volume"
+	],
+	"remoteEnv": {
+		"CLAUDE_CONFIG_DIR": "/home/node/.claude"
+	},
 
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   // "forwardPorts": [],
 
   // Use 'postCreateCommand' to run commands after the container is created.
-  // "postCreateCommand": "yarn install",
+  "postCreateCommand": ".devcontainer/post-create.sh"
 
   // Configure tool-specific properties.
   // "customizations": {},
