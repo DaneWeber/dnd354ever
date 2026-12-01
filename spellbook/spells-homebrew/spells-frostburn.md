@@ -91,6 +91,33 @@ This spell functions like _conjure ice beast I_, except that you can conjure one
 This spell functions like _conjure ice beast I_, except that you can conjure one creature from the 6th-level list, two creatures of the same kind from the 5th-level list, or four creatures of the same kind from a lower-level list.
 
 
+## Conjure Ice Beast VII
+
+*   Conjuration (Creation) \[Cold\]
+*   **Level:** Cleric 7, druid 7
+*   **Effect:** One or more conjured ice creatures, no two of which can be more than 30 ft. apart
+
+This spell functions like _conjure ice beast I_, except that you can conjure one creature from the 7th-level list, two creatures of the same kind from the 6th-level list, or four creatures of the same kind from a lower-level list.
+
+
+## Conjure Ice Beast VIII
+
+*   Conjuration (Creation) \[Cold\]
+*   **Level:** Cleric 8, druid 8
+*   **Effect:** One or more conjured ice creatures, no two of which can be more than 30 ft. apart
+
+This spell functions like _conjure ice beast I_, except that you can conjure one creature from the 8th-level list, two creatures of the same kind from the 7th-level list, or four creatures of the same kind from a lower-level list.
+
+
+## Conjure Ice Beast IX
+
+*   Conjuration (Creation) \[Cold\]
+*   **Level:** Cleric 9, druid 9
+*   **Effect:** One or more conjured ice creatures, no two of which can be more than 30 ft. apart
+
+This spell functions like _conjure ice beast I_, except that you can conjure one creature from the 9th-level list, two creatures of the same kind from the 8th-level list, or four creatures of the same kind from a lower-level list.
+
+
 ## Conjure Ice Object
 
 *   Conjuration (Creation) \[Cold\]

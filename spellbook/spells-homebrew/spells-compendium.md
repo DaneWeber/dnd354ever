@@ -39,7 +39,7 @@ This spell gives you a +10 bonus on caster level checks to overcome the spell re
 ## Bite of the Weretiger
 
 *   Transmutation
-*   **Level:** Druid 5, Sorcerer/Wizard 6
+*   **Level:** Druid 5, Sorcerer 6, Wizard 6
 *   **Components:** V, S, M
 *   **Casting Time:** 1 standard action
 *   **Range:** Personal
