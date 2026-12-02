@@ -708,6 +708,58 @@ header p {
   margin: 0.5rem 0;
 }
 
+/* Rules glossary: condition definitions referenced by a spell */
+.spell-glossary {
+  margin-top: 1rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid #c9a227;
+  background: #fdfaf0;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.spell-glossary .glossary-entry p {
+  margin: 0.35rem 0;
+  line-height: 1.5;
+}
+
+.spell-glossary-pointer {
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #666;
+}
+
+.glossary-appendix {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: white;
+  border: 2px solid #c9a227;
+  border-radius: 8px;
+}
+
+.glossary-appendix h2 {
+  margin: 0 0 1rem 0;
+  color: #8b2323;
+  border-bottom: 1px solid #8b2323;
+  padding-bottom: 0.5rem;
+}
+
+.glossary-appendix .glossary-entry {
+  margin-bottom: 0.75rem;
+}
+
+.glossary-appendix .glossary-entry p {
+  margin: 0.35rem 0;
+  line-height: 1.5;
+}
+
+.glossary-used-by {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: #666;
+}
+
 .empty-state {
   text-align: center;
   padding: 3rem;
@@ -1065,6 +1117,53 @@ header p {
 
   .spell-components-detail p {
     margin: 0.25rem 0;
+  }
+
+  .spell-glossary {
+    font-size: 0.75rem;
+    margin-top: 0.4rem;
+    padding: 0.2rem 0.4rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .spell-glossary .glossary-entry p {
+    margin: 0.15rem 0;
+    line-height: 1.3;
+  }
+
+  .spell-glossary-pointer {
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+  }
+
+  .glossary-appendix {
+    break-before: page;
+    page-break-before: always;
+    margin-top: 0;
+    padding: 0;
+    border: none;
+    column-count: 2;
+    column-gap: 1.5rem;
+    column-rule: 1px solid #ccc;
+    font-size: 0.8rem;
+  }
+
+  .glossary-appendix h2 {
+    column-span: all;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .glossary-appendix .glossary-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin-bottom: 0.4rem;
+  }
+
+  .glossary-appendix .glossary-entry p {
+    margin: 0.15rem 0;
+    line-height: 1.3;
   }
 
   .spell-source {

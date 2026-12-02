@@ -53,6 +53,14 @@ export interface SavedSpellbook {
   characterClass: CharacterClass | null;
   selectedSpells: string[];
   spellSlots?: { [level: number]: number };
+  printOptions?: Partial<PrintOptions>;
   createdAt: string;
   updatedAt: string;
+}
+
+/** Where rules-glossary definitions (conditions, etc.) appear in the printout. */
+export type GlossaryMode = "inline" | "appendix" | "off";
+
+export interface PrintOptions {
+  glossary: GlossaryMode;
 }

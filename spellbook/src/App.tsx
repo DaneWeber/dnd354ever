@@ -1,9 +1,12 @@
 import { useState, useMemo, useEffect } from 'react';
-import type { CharacterClass, Spell, SavedSpellbook } from './types';
+import type { CharacterClass, Spell, SavedSpellbook, GlossaryMode } from './types';
 import { ALL_CLASSES } from './types';
 import { SPELLS } from './spellData';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { GLOSSARY_MODE_LABELS, resolvePrintOptions } from './references';
+import { SpellGlossary, GlossaryAppendix } from './GlossaryView';
+import { spellToMarkdown, glossaryAppendixToMarkdown } from './spellMarkdown';
 import './App.css';
 
 const STORAGE_KEY = 'dnd-spellbooks';
@@ -216,6 +219,8 @@ function App() {
       return;
     }
 
+    const { glossary: glossaryMode } = resolvePrintOptions(spellbook.printOptions);
+
     // Build markdown content
     let markdown = `# ${spellbook.name}\n\n`;
 
@@ -227,73 +232,10 @@ function App() {
     markdown += `---\n\n`;
 
     if (sortOrder === 'alphabetical') {
-      // Sort spells alphabetically
-      selectedSpellsData.sort((a, b) => a.name.localeCompare(b.name));
-
       // Add all spells in alphabetical order without level grouping
+      selectedSpellsData.sort((a, b) => a.name.localeCompare(b.name));
       selectedSpellsData.forEach(spell => {
-        markdown += `## ${spell.name}\n\n`;
-
-        // School and descriptors
-        let schoolLine = `- **School:** ${spell.school}`;
-        if (spell.subschool) schoolLine += ` (${spell.subschool})`;
-        if (spell.descriptor) schoolLine += ` [${spell.descriptor}]`;
-        markdown += `${schoolLine}\n`;
-
-        // Level info
-        const levelEntries = Object.entries(spell.level)
-          .map(([cls, lvl]) => `${cls} ${lvl}`)
-          .join(', ');
-        markdown += `- **Level:** ${levelEntries}\n`;
-
-        // Source
-        if (spell.source) {
-          markdown += `- **Source:** ${spell.source}\n`;
-        }
-
-        // Components and casting details
-        markdown += `- **Components:** ${spell.components}\n`;
-        markdown += `- **Casting Time:** ${spell.castingTime}\n`;
-        markdown += `- **Range:** ${spell.range}\n`;
-
-        if (spell.target) markdown += `- **Target:** ${spell.target}\n`;
-        if (spell.area) markdown += `- **Area:** ${spell.area}\n`;
-        if (spell.effect) markdown += `- **Effect:** ${spell.effect}\n`;
-
-        markdown += `- **Duration:** ${spell.duration}\n`;
-        if (spell.savingThrow && spell.savingThrow.trim()) markdown += `- **Saving Throw:** ${spell.savingThrow}\n`;
-        if (spell.spellResistance && spell.spellResistance.trim()) markdown += `- **Spell Resistance:** ${spell.spellResistance}\n`;
-
-        markdown += `\n`;
-
-        // Description
-        markdown += `${spell.description}\n\n`;
-
-        // Additional components
-        if (spell.materialComponent) {
-          markdown += `- **Material Component:** ${spell.materialComponent}\n`;
-        }
-        if (spell.focus) {
-          markdown += `- **Focus:** ${spell.focus}\n`;
-        }
-        if (spell.arcaneFocus) {
-          markdown += `- **Arcane Focus:** ${spell.arcaneFocus}\n`;
-        }
-        if (spell.arcaneMaterialComponent) {
-          markdown += `- **Arcane Material Component:** ${spell.arcaneMaterialComponent}\n`;
-        }
-        if (spell.xpCost) {
-          markdown += `- **XP Cost:** ${spell.xpCost}\n`;
-        }
-        if (spell.materialComponent || spell.focus || spell.arcaneFocus || spell.arcaneMaterialComponent || spell.xpCost) {
-          markdown += `\n`;
-        }
-
-        if (spell.homebrew) {
-          markdown += `*This is a homebrew spell.*\n\n`;
-        }
-
-        markdown += `---\n\n`;
+        markdown += spellToMarkdown(spell, '##', glossaryMode);
       });
     } else {
       // Group spells by level for the character class
@@ -325,70 +267,13 @@ function App() {
         markdown += `## ${levelName}\n\n`;
 
         spells.forEach(spell => {
-          markdown += `### ${spell.name}\n\n`;
-
-          // School and descriptors
-          let schoolLine = `- **School:** ${spell.school}`;
-          if (spell.subschool) schoolLine += ` (${spell.subschool})`;
-          if (spell.descriptor) schoolLine += ` [${spell.descriptor}]`;
-          markdown += `${schoolLine}\n`;
-
-          // Level info
-          const levelEntries = Object.entries(spell.level)
-            .map(([cls, lvl]) => `${cls} ${lvl}`)
-            .join(', ');
-          markdown += `- **Level:** ${levelEntries}\n`;
-
-          // Source
-          if (spell.source) {
-            markdown += `- **Source:** ${spell.source}\n`;
-          }
-
-          // Components and casting details
-          markdown += `- **Components:** ${spell.components}\n`;
-          markdown += `- **Casting Time:** ${spell.castingTime}\n`;
-          markdown += `- **Range:** ${spell.range}\n`;
-
-          if (spell.target) markdown += `- **Target:** ${spell.target}\n`;
-          if (spell.area) markdown += `- **Area:** ${spell.area}\n`;
-          if (spell.effect) markdown += `- **Effect:** ${spell.effect}\n`;
-
-          markdown += `- **Duration:** ${spell.duration}\n`;
-          if (spell.savingThrow && spell.savingThrow.trim()) markdown += `- **Saving Throw:** ${spell.savingThrow}\n`;
-          if (spell.spellResistance && spell.spellResistance.trim()) markdown += `- **Spell Resistance:** ${spell.spellResistance}\n`;
-
-          markdown += `\n`;
-
-          // Description
-          markdown += `${spell.description}\n\n`;
-
-          // Additional components
-          if (spell.materialComponent) {
-            markdown += `- **Material Component:** ${spell.materialComponent}\n`;
-          }
-          if (spell.focus) {
-            markdown += `- **Focus:** ${spell.focus}\n`;
-          }
-          if (spell.arcaneFocus) {
-            markdown += `- **Arcane Focus:** ${spell.arcaneFocus}\n`;
-          }
-          if (spell.arcaneMaterialComponent) {
-            markdown += `- **Arcane Material Component:** ${spell.arcaneMaterialComponent}\n`;
-          }
-          if (spell.xpCost) {
-            markdown += `- **XP Cost:** ${spell.xpCost}\n`;
-          }
-          if (spell.materialComponent || spell.focus || spell.arcaneFocus || spell.arcaneMaterialComponent || spell.xpCost) {
-            markdown += `\n`;
-          }
-
-          if (spell.homebrew) {
-            markdown += `*This is a homebrew spell.*\n\n`;
-          }
-
-          markdown += `---\n\n`;
+          markdown += spellToMarkdown(spell, '###', glossaryMode);
         });
       });
+    }
+
+    if (glossaryMode === 'appendix') {
+      markdown += glossaryAppendixToMarkdown(selectedSpellsData);
     }
 
     // Create and download the file
@@ -427,6 +312,22 @@ function App() {
   };
 
   const currentSpellbook = spellbooks.find(sb => sb.id === currentSpellbookId);
+  const printOptions = resolvePrintOptions(currentSpellbook?.printOptions);
+
+  const setGlossaryMode = (mode: GlossaryMode) => {
+    if (!currentSpellbookId) return;
+    setSpellbooks(prev =>
+      prev.map(sb =>
+        sb.id === currentSpellbookId
+          ? {
+            ...sb,
+            printOptions: { ...sb.printOptions, glossary: mode },
+            updatedAt: new Date().toISOString(),
+          }
+          : sb
+      )
+    );
+  };
 
   // Filter spells available for the selected class
   const availableSpells = useMemo(() => {
@@ -817,6 +718,21 @@ function App() {
                   Alphabetical
                 </button>
               </div>
+              <div className="sort-buttons glossary-buttons no-print">
+                <label title="Definitions of conditions (nauseated, fascinated, etc.) that spells mention">
+                  Rules glossary:
+                </label>
+                {(Object.keys(GLOSSARY_MODE_LABELS) as GlossaryMode[]).map(mode => (
+                  <button
+                    key={mode}
+                    className={`sort-button ${printOptions.glossary === mode ? 'active' : ''}`}
+                    onClick={() => setGlossaryMode(mode)}
+                    aria-pressed={printOptions.glossary === mode}
+                  >
+                    {GLOSSARY_MODE_LABELS[mode]}
+                  </button>
+                ))}
+              </div>
               <div className="export-buttons no-print">
                 <button className="print-button" onClick={() => handlePrint('spellbook')}>
                   🖨️ Print Spellbook
@@ -929,6 +845,8 @@ function App() {
                     </div>
                   )}
 
+                  <SpellGlossary spell={spell} mode={printOptions.glossary} />
+
                   {spell.source && (
                     <div className="spell-source">
                       Source: {spell.source}
@@ -938,6 +856,10 @@ function App() {
               </div>
             ))}
           </div>
+
+          {printOptions.glossary === 'appendix' && (
+            <GlossaryAppendix spells={selectedSpellsData} />
+          )}
         </div>
       )}
 
