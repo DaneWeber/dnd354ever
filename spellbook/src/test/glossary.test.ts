@@ -94,17 +94,17 @@ describe('Markdown export', () => {
   const cloud = spell('stinking-cloud');
 
   it('includes definitions inline', () => {
-    expect(spellToMarkdown(cloud, '##', 'inline')).toContain('> **Nauseated:** Experiencing stomach distress.');
+    expect(spellToMarkdown(cloud, '##', { glossaryMode: 'inline' })).toContain('> **Nauseated:** Experiencing stomach distress.');
   });
 
   it('includes only a pointer in appendix mode, and the appendix has the definition', () => {
-    const md = spellToMarkdown(cloud, '##', 'appendix');
+    const md = spellToMarkdown(cloud, '##', { glossaryMode: 'appendix' });
     expect(md).toContain('*See glossary: Nauseated*');
     expect(md).not.toContain('Experiencing stomach distress');
     expect(glossaryAppendixToMarkdown([cloud])).toContain('**Nauseated:** Experiencing stomach distress.');
   });
 
   it('includes nothing when off', () => {
-    expect(spellToMarkdown(cloud, '##', 'off')).not.toContain('Nauseated');
+    expect(spellToMarkdown(cloud, '##', { glossaryMode: 'off' })).not.toContain('Nauseated');
   });
 });

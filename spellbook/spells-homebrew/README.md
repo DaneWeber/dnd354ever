@@ -128,6 +128,9 @@ At least one of these is also required:
 - **focus**: Required focus items
 - **arcaneFocus**: Required arcane focus
 - **arcaneMaterialComponent**: Arcane material components
+- **basedOn**: Id of the spell this one "functions like". Usually detected from the description; set it when detection misses or picks the wrong spell. Stat fields you leave blank are filled in from that spell.
+
+Descriptions can include `<!-- calc: … -->` comments to show calculated values for the caster. See "Calculations in Spell Text" in the main [README](../README.md).
 
 ## Visual Indication
 

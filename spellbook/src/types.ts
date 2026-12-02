@@ -22,6 +22,11 @@ export interface Spell {
   xpCost?: string;
   homebrew?: boolean;
   source?: string;
+  /**
+   * Id of the spell this one "functions like". Normally detected from the
+   * description; set it to override detection or fill a miss.
+   */
+  basedOn?: string;
 }
 
 export interface SpellLevel {
@@ -54,6 +59,10 @@ export interface SavedSpellbook {
   selectedSpells: string[];
   spellSlots?: { [level: number]: number };
   printOptions?: Partial<PrintOptions>;
+  /** Used to pre-calculate ranges, durations, and save DCs. */
+  casterLevel?: number;
+  /** Modifier of the casting ability (INT, WIS, CHA), e.g. 4 for INT 18. */
+  castingAbilityModifier?: number;
   createdAt: string;
   updatedAt: string;
 }

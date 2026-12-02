@@ -39,7 +39,17 @@ Measured feasibility: 138 of 139 base spells resolve automatically from the firs
 spell name after "functions like" / "as". The miss, Mass Bear's Endurance, has a stray
 character in its data. Chains are at most 2 deep (e.g. a Mass spell → its base).
 
-### 2a. Complete stat blocks (recommended default: on)
+### 2a. Complete stat blocks (done, always on)
+
+Implemented in `src/inheritance.ts` (detection is at render time, so homebrew `.ts` spells
+work too; `basedOn` overrides it). 144 spells now resolve to a base. Source fixes made
+along the way: Mass Bear's Endurance (stray space), Hold Portal (`Component:` parser
+alias), Lesser Confusion (missing stat lines), and Summon Monster VII–IX (missing Effect
+line, which would otherwise inherit Summon Monster I's "One summoned creature"). Every spell
+now has components, casting time, range, and duration. Caster-level calculations
+(`src/casterMath.ts`) shipped alongside; see the README.
+
+Original plan:
 
 - Add `basedOn?: string` (spell id) to `Spell`, computed in `scripts/parseMarkdownSpells.js`
   at generation time. Homebrew files can set it explicitly to override or fill a miss.

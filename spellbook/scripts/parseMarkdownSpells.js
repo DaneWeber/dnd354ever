@@ -195,6 +195,7 @@ function parseMarkdownSpells(filePath) {
             spell.level = parseSpellLevels(value);
             break;
           case "Components":
+          case "Component":
             spell.components = value;
             break;
           case "Casting Time":

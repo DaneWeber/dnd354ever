@@ -760,7 +760,7 @@ Hit points gained by a temporary increase in Constitution score are not temporar
 *   **Range:** Close (25 ft. + 5 ft./2 levels)
 *   **Targets:** One creature/level, no two of which can be more than 30 ft. apart
 
-_Mass bear ’s endurance_ works like _bear ’s endurance_, except that it affects multiple creatures.
+_Mass bear’s endurance_ works like _bear’s endurance_, except that it affects multiple creatures.
 
 ## Bestow Curse
 
@@ -859,7 +859,7 @@ _Material Component:_ A piece of tentacle from a giant octopus or a giant squid.
 *   **Components:** V, S
 *   **Casting Time:** 1 standard action
 *   **Range:** Medium (100 ft. + 10 ft./level)
-*   **Effect:** Wall of whirling blades up to 20 ft. long/ level, or a ringed wall of whirling blades with a radius of up to 5 ft. per two levels; either form 20 ft. high
+*   **Effect:** Wall of whirling blades up to 20 ft. long/level, or a ringed wall of whirling blades with a radius of up to 5 ft. per two levels; either form 20 ft. high
 *   **Duration:** 1 min./level (D)
 *   **Saving Throw:** Reflex half or Reflex negates; see text
 *   **Spell Resistance:** Yes
@@ -1705,9 +1705,12 @@ _Arcane Material Component:_ A set of three nut shells.
 *   Enchantment (Compulsion) \[Mind-Affecting\]
 *   **Level:** Brd 1
 *   **Components:** V, S, DF
+*   **Casting Time:** 1 standard action
 *   **Range:** Close (25 ft. + 5 ft./2 levels)
 *   **Target:** One living creature
 *   **Duration:** 1 round
+*   **Saving Throw:** Will negates
+*   **Spell Resistance:** Yes
 
 This spell causes a single creature to become _confused_ for 1 round. See the _confusion_ spell, above, to determine the exact effect on the subject.
 
@@ -2052,7 +2055,7 @@ _Note:_ Conjuration spells can’t create substances or objects within a creatur
 *   **Level:** Drd 7
 *   **Components:** V, S
 *   **Casting Time:** 1 round
-*   **Range:** Close (25 ft. + 5 ft./2 levels)/ 100 ft.; see text
+*   **Range:** Close (25 ft. + 5 ft./2 levels)/100 ft.; see text
 *   **Effect:** One swarm of centipedes per two levels
 *   **Duration:** 1 min./level
 *   **Saving Throw:** None
@@ -2504,7 +2507,7 @@ This spell functions like _detect evil_, except that it detects the auras of cha
 *   **Casting Time:** 1 standard action
 *   **Range:** 60 ft.
 *   **Area:** Cone-shaped emanation
-*   **Duration:** Concentration, up to 10 min./ level (D)
+*   **Duration:** Concentration, up to 10 min./level (D)
 *   **Saving Throw:** None
 *   **Spell Resistance:** No
 
@@ -2717,7 +2720,7 @@ _Arcane Focus:_ A copper piece.
 *   **Casting Time:** 1 standard action
 *   **Range:** 60 ft.
 *   **Area:** Cone-shaped emanation
-*   **Duration:** Concentration, up to 1 minute/ level (D)
+*   **Duration:** Concentration, up to 1 minute/level (D)
 *   **Saving Throw:** None
 *   **Spell Resistance:** No
 
@@ -4184,7 +4187,7 @@ _XP Cost:_ 1,000 XP (only for the _calling creatures_ function).
 
 This spell functions similarly to _lesser geas,_ except that it affects a creature of any HD and allows no saving throw.
 
-Instead of taking penalties to ability scores (as with _lesser geas_), the subject takes 3d6 points of damage each day it does not attempt to follow the _geas/quest_. Additionally, each day it must make a Fortitude saving throw or become sickened. These effects end 24 hours after the creature attempts to resume the _geas/ quest_.
+Instead of taking penalties to ability scores (as with _lesser geas_), the subject takes 3d6 points of damage each day it does not attempt to follow the _geas/quest_. Additionally, each day it must make a Fortitude saving throw or become sickened. These effects end 24 hours after the creature attempts to resume the _geas/quest_.
 
 A _remove curse_ spell ends a _geas/quest_ spell only if its caster level is at least two higher than your caster level. _Break enchantment_ does not end a _geas/quest_, but _limited wish_, _miracle_, and _wish_ do.
 
@@ -6041,7 +6044,7 @@ A missile of magical energy darts forth from your fingertip and strikes its targ
 
 The missile strikes unerringly, even if the target is in melee combat or has less than total cover or total concealment. Specific parts of a creature can’t be singled out. Inanimate objects are not damaged by the spell.
 
-For every two caster levels beyond 1st, you gain an additional missile—two at 3rd level, three at 5th, four at 7th, and the maximum of five missiles at 9th level or higher. If you shoot multiple missiles, you can have them strike a single creature or several creatures. A single missile can strike only one creature. You must designate targets before you check for spell resistance or roll damage.
+For every two caster levels beyond 1st, you gain an additional missile—two at 3rd level, three at 5th, four at 7th, and the maximum of five missiles at 9th level or higher.<!-- calc: {min(1 + (CL - 1) / 2, 5)} missiles --> If you shoot multiple missiles, you can have them strike a single creature or several creatures. A single missile can strike only one creature. You must designate targets before you check for spell resistance or roll damage.
 
 ## Magic Mouth
 
@@ -6164,7 +6167,7 @@ The image disappears when struck by an opponent unless you cause the illusion to
 *   **Level:** Clr 2
 *   **Casting Time:** 1 standard action
 *   **Range:** Close (25 ft. + 5 ft./2 levels)
-*   **Target:** One object of up to 10 cu. ft./ level
+*   **Target:** One object of up to 10 cu. ft./level
 
 This spell functions like _mending,_ except that _make whole_ completely repairs an object made of any substance, even one with multiple breaks, to be as strong as new. The spell does not restore the magical abilities of a broken magic item made whole, and it cannot mend broken magic rods, staffs, or wands. The spell does not repair items that have been warped, burned, disintegrated, ground to powder, melted, or vaporized, nor does it affect creatures (including constructs).
 
@@ -6377,7 +6380,7 @@ _XP Cost:_ 5,000 XP (for some uses of the _miracle_ spell; see above).
 *   **Components:** V, S
 *   **Casting Time:** 1 standard action
 *   **Area:** One 20-ft. cube/level (S)
-*   **Duration:** Concentration +1 hour/ level (D)
+*   **Duration:** Concentration +1 hour/level (D)
 
 This spell functions like _hallucinatory terrain_, except that it enables you to make any area appear to be something other than it is. The illusion includes audible, visual, tactile, and olfactory elements. Unlike _hallucinatory terrain,_ the spell can alter the appearance of structures (or add them where none are present). Still, it can’t disguise, conceal, or add creatures (though creatures within the area might hide themselves within the illusion just as they can hide themselves within a real location).
 
@@ -7581,7 +7584,7 @@ Each affected creature gains a +2 morale bonus to Strength and Constitution, a +
 *   **Casting Time:** 1 standard action
 *   **Range:** Medium (100 ft. + 10 ft./level)
 *   **Effect:** Colorful lights with a 20-ft.-radius spread
-*   **Duration:** Concentration +1 round/ level (D)
+*   **Duration:** Concentration +1 round/level (D)
 *   **Saving Throw:** Will negates
 *   **Spell Resistance:** Yes
 
@@ -8224,7 +8227,7 @@ _Material Component:_ A small crystal prism.
 *   **Saving Throw:** None
 *   **Spell Resistance:** Yes
 
-You blast your enemies with fiery rays. You may fire one ray, plus one additional ray for every four levels beyond 3rd (to a maximum of three rays at 11th level). Each ray requires a ranged touch attack to hit and deals 4d6 points of fire damage.
+You blast your enemies with fiery rays. You may fire one ray, plus one additional ray for every four levels beyond 3rd (to a maximum of three rays at 11th level).<!-- calc: {max(1, min(1 + (CL - 3) / 4, 3))} rays --> Each ray requires a ranged touch attack to hit and deals 4d6 points of fire damage.
 
 The rays may be fired at the same or different targets, but all bolts must be aimed at targets within 30 feet of each other and fired simultaneously.
 
@@ -8566,7 +8569,7 @@ This spell functions like _shadow evocation,_ except that it enables you to crea
 *   **Components:** V, S
 *   **Casting Time:** 1 standard action
 *   **Range:** Touch
-*   **Targets:** Up to one touched creature/ level
+*   **Targets:** Up to one touched creature/level
 *   **Duration:** 1 hour/level (D)
 *   **Saving Throw:** Will negates
 *   **Spell Resistance:** Yes
@@ -9615,6 +9618,7 @@ This spell functions like _summon monster I,_ except you can summon one creature
 
 *   Conjuration (Summoning) \[see text for _summon monster I_\]
 *   **Level:** Clr 7, Sor/Wiz 7
+*   **Effect:** One or more summoned creatures, no two of which can be more than 30 ft. apart
 
 This spell functions like _summon monster I,_ except that you can summon one creature from the 7th-level list, 1d3 creatures of the same kind from the 6th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 
@@ -9638,6 +9642,7 @@ This spell functions like _summon monster I,_ except that you can summon one cre
 
 *   Conjuration (Summoning) \[see text for _summon monster I_\]
 *   **Level:** Clr 8, Sor/Wiz 8
+*   **Effect:** One or more summoned creatures, no two of which can be more than 30 ft. apart
 
 This spell functions like _summon monster I,_ except that you can summon one creature from the 8th-level list, 1d3 creatures of the same kind from the 7th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 
@@ -9661,6 +9666,7 @@ This spell functions like _summon monster I,_ except that you can summon one cre
 
 *   Conjuration (Summoning) \[see text for _summon monster I_\]
 *   **Level:** Chaos 9, Clr 9, Evil 9, Good 9, Law 9, Sor/Wiz 9
+*   **Effect:** One or more summoned creatures, no two of which can be more than 30 ft. apart
 
 This spell functions like _summon monster I,_ except that you can summon one creature from the 9th-level list, 1d3 creatures of the same kind from the 8th-level list, or 1d4+1 creatures of the same kind from a lower-level list.
 
@@ -10100,7 +10106,7 @@ _Material Component:_ Mercury and phosphorus, plus powdered diamond and opal wit
 *   **Saving Throw:** None; see text
 *   **Spell Resistance:** Yes
 
-By attuning yourself to a freestanding structure such you can create a damaging vibration within it. Once it begins, the vibration deals 2d10 points of damage per round to the target structure. (Hardness has no effect on the spell’s damage.) You can choose at the time of casting to limit the duration of the spell; otherwise it lasts for 1 round/ level. If the spell is cast upon a target that is not freestanding the surrounding stone dissipates the effect and no damage occurs.
+By attuning yourself to a freestanding structure such you can create a damaging vibration within it. Once it begins, the vibration deals 2d10 points of damage per round to the target structure. (Hardness has no effect on the spell’s damage.) You can choose at the time of casting to limit the duration of the spell; otherwise it lasts for 1 round/level. If the spell is cast upon a target that is not freestanding the surrounding stone dissipates the effect and no damage occurs.
 
 _Sympathetic vibration_ cannot affect creatures (including constructs). Since a structure is an unattended object, it gets no saving throw to resist the effect.
 
@@ -10134,7 +10140,7 @@ _Material Component:_ 1,500 gp worth of crushed pearls and a drop of honey.
 *   **Casting Time:** 1 standard action
 *   **Range:** Long (400 ft. + 40 ft./level)
 *   **Target or Targets:** See text
-*   **Duration:** Concentration (up to 1 round/ level) or instantaneous; see text
+*   **Duration:** Concentration (up to 1 round/level) or instantaneous; see text
 *   **Saving Throw:** Will negates (object) or None; see text
 *   **Spell Resistance:** Yes (object); see text
 

@@ -2,10 +2,10 @@ import { useState, useMemo, useEffect } from 'react';
 import type { CharacterClass, Spell, SavedSpellbook, GlossaryMode } from './types';
 import { ALL_CLASSES } from './types';
 import { SPELLS } from './spellData';
-import Markdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { GLOSSARY_MODE_LABELS, resolvePrintOptions } from './references';
-import { SpellGlossary, GlossaryAppendix } from './GlossaryView';
+import { GlossaryAppendix } from './GlossaryView';
+import { SpellCard } from './SpellCard';
+import type { CasterStats } from './casterMath';
 import { spellToMarkdown, glossaryAppendixToMarkdown } from './spellMarkdown';
 import './App.css';
 
@@ -220,6 +220,11 @@ function App() {
     }
 
     const { glossary: glossaryMode } = resolvePrintOptions(spellbook.printOptions);
+    const caster: CasterStats = {
+      casterLevel: spellbook.casterLevel,
+      abilityModifier: spellbook.castingAbilityModifier,
+      characterClass: spellbook.characterClass,
+    };
 
     // Build markdown content
     let markdown = `# ${spellbook.name}\n\n`;
@@ -235,7 +240,7 @@ function App() {
       // Add all spells in alphabetical order without level grouping
       selectedSpellsData.sort((a, b) => a.name.localeCompare(b.name));
       selectedSpellsData.forEach(spell => {
-        markdown += spellToMarkdown(spell, '##', glossaryMode);
+        markdown += spellToMarkdown(spell, '##', { glossaryMode, caster });
       });
     } else {
       // Group spells by level for the character class
@@ -267,7 +272,7 @@ function App() {
         markdown += `## ${levelName}\n\n`;
 
         spells.forEach(spell => {
-          markdown += spellToMarkdown(spell, '###', glossaryMode);
+          markdown += spellToMarkdown(spell, '###', { glossaryMode, caster });
         });
       });
     }
@@ -314,19 +319,39 @@ function App() {
   const currentSpellbook = spellbooks.find(sb => sb.id === currentSpellbookId);
   const printOptions = resolvePrintOptions(currentSpellbook?.printOptions);
 
-  const setGlossaryMode = (mode: GlossaryMode) => {
+  const casterStats: CasterStats = {
+    casterLevel: currentSpellbook?.casterLevel,
+    abilityModifier: currentSpellbook?.castingAbilityModifier,
+    characterClass: selectedClass,
+  };
+
+  /** Update settings saved with the current spellbook. */
+  const updateCurrentSpellbookSettings = (
+    patch: (sb: SavedSpellbook) => Partial<SavedSpellbook>
+  ) => {
     if (!currentSpellbookId) return;
     setSpellbooks(prev =>
       prev.map(sb =>
         sb.id === currentSpellbookId
-          ? {
-            ...sb,
-            printOptions: { ...sb.printOptions, glossary: mode },
-            updatedAt: new Date().toISOString(),
-          }
+          ? { ...sb, ...patch(sb), updatedAt: new Date().toISOString() }
           : sb
       )
     );
+  };
+
+  const setGlossaryMode = (mode: GlossaryMode) =>
+    updateCurrentSpellbookSettings(sb => ({ printOptions: { ...sb.printOptions, glossary: mode } }));
+
+  /** Blank clears the value; anything that isn't a whole number is ignored. */
+  const setCasterNumber = (field: 'casterLevel' | 'castingAbilityModifier', input: string) => {
+    if (input.trim() === '') {
+      updateCurrentSpellbookSettings(() => ({ [field]: undefined }));
+      return;
+    }
+    const value = Number(input);
+    if (Number.isInteger(value)) {
+      updateCurrentSpellbookSettings(() => ({ [field]: value }));
+    }
   };
 
   // Filter spells available for the selected class
@@ -653,6 +678,39 @@ function App() {
             </button>
           ))}
         </div>
+
+        <div className="caster-stats">
+          <label>
+            Caster level
+            <input
+              type="number"
+              min="1"
+              max="40"
+              value={currentSpellbook?.casterLevel ?? ''}
+              onChange={(e) => setCasterNumber('casterLevel', e.target.value)}
+              placeholder="—"
+              disabled={!currentSpellbook}
+            />
+          </label>
+          <label>
+            Casting ability modifier
+            <input
+              type="number"
+              min="-5"
+              max="30"
+              value={currentSpellbook?.castingAbilityModifier ?? ''}
+              onChange={(e) => setCasterNumber('castingAbilityModifier', e.target.value)}
+              placeholder="—"
+              disabled={!currentSpellbook}
+            />
+          </label>
+          <p className="caster-stats-hint">
+            Used to show calculated ranges, durations, damage, and save DCs in [brackets]
+            next to the rules text, e.g. Medium (100 ft. + 10 ft./level) [230]. The modifier is
+            for your casting ability (Intelligence for wizards, for example): +4 for a score of 18.
+            Leave either blank to skip what needs it.
+          </p>
+        </div>
       </div>
 
       {/* Spell Selection */}
@@ -750,110 +808,25 @@ function App() {
             </div>
           </div>
 
+          {(casterStats.casterLevel !== undefined || casterStats.abilityModifier !== undefined) && (
+            <p className="caster-stats-note">
+              [Bracketed] values are calculated for
+              {casterStats.casterLevel !== undefined && ` caster level ${casterStats.casterLevel}`}
+              {casterStats.casterLevel !== undefined && casterStats.abilityModifier !== undefined && ' and'}
+              {casterStats.abilityModifier !== undefined &&
+                ` a casting ability modifier of ${casterStats.abilityModifier >= 0 ? '+' : ''}${casterStats.abilityModifier}`}
+              .
+            </p>
+          )}
+
           <div className="spell-cards-container">
             {selectedSpellsData.map(spell => (
-              <div key={spell.id} className="spell-card">
-                <div className="spell-meta">
-                  <h2 className="spell-title">
-                    {spell.name}
-                    {spell.homebrew && <span className="homebrew-badge-large">Homebrew</span>}
-                  </h2>
-
-                  <div className="spell-school">
-                    <strong>{spell.school}</strong>
-                    {spell.subschool && ` (${spell.subschool})`}
-                    {spell.descriptor && ` [${spell.descriptor}]`}
-                  </div>
-
-                  <div className="spell-stats">
-                    <div className="stat-row">
-                      <strong>Level:</strong>{' '}
-                      {Object.entries(spell.level)
-                        .map(([cls, lvl]) => `${cls} ${lvl}`)
-                        .join(', ')}
-                    </div>
-                    {spell.components && (
-                      <div className="stat-row">
-                        <strong>Components:</strong> {spell.components}
-                      </div>
-                    )}
-                    {spell.castingTime && (
-                      <div className="stat-row">
-                        <strong>Casting Time:</strong> {spell.castingTime}
-                      </div>
-                    )}
-                    {spell.range && (
-                      <div className="stat-row">
-                        <strong>Range:</strong> {spell.range}
-                      </div>
-                    )}
-                    {spell.target && (
-                      <div className="stat-row">
-                        <strong>Target:</strong> {spell.target}
-                      </div>
-                    )}
-                    {spell.area && (
-                      <div className="stat-row">
-                        <strong>Area:</strong> {spell.area}
-                      </div>
-                    )}
-                    {spell.effect && (
-                      <div className="stat-row">
-                        <strong>Effect:</strong> {spell.effect}
-                      </div>
-                    )}
-                    {spell.duration && (
-                      <div className="stat-row">
-                        <strong>Duration:</strong> {spell.duration}
-                      </div>
-                    )}
-                    {spell.savingThrow && (
-                      <div className="stat-row">
-                        <strong>Saving Throw:</strong> {spell.savingThrow}
-                      </div>
-                    )}
-                    {spell.spellResistance && (
-                      <div className="stat-row">
-                        <strong>Spell Resistance:</strong> {spell.spellResistance}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                <div className="spell-body">
-                  <div className="spell-description">
-                    <Markdown remarkPlugins={[remarkGfm]}>{spell.description}</Markdown>
-                  </div>
-
-                  {(spell.materialComponent || spell.focus || spell.arcaneFocus || spell.arcaneMaterialComponent || spell.xpCost) && (
-                    <div className="spell-components-detail">
-                      {spell.materialComponent && (
-                        <p><em>Material Component:</em> {spell.materialComponent}</p>
-                      )}
-                      {spell.focus && (
-                        <p><em>Focus:</em> {spell.focus}</p>
-                      )}
-                      {spell.arcaneFocus && (
-                        <p><em>Arcane Focus:</em> {spell.arcaneFocus}</p>
-                      )}
-                      {spell.arcaneMaterialComponent && (
-                        <p><em>Arcane Material Component:</em> {spell.arcaneMaterialComponent}</p>
-                      )}
-                      {spell.xpCost && (
-                        <p><em>XP Cost:</em> {spell.xpCost}</p>
-                      )}
-                    </div>
-                  )}
-
-                  <SpellGlossary spell={spell} mode={printOptions.glossary} />
-
-                  {spell.source && (
-                    <div className="spell-source">
-                      Source: {spell.source}
-                    </div>
-                  )}
-                </div>
-              </div>
+              <SpellCard
+                key={spell.id}
+                spell={spell}
+                glossaryMode={printOptions.glossary}
+                caster={casterStats}
+              />
             ))}
           </div>
 

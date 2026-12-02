@@ -708,6 +708,60 @@ header p {
   margin: 0.5rem 0;
 }
 
+/* Caster stats used for calculated values */
+.caster-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.caster-stats label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.caster-stats input {
+  width: 4.5rem;
+  padding: 0.3rem 0.4rem;
+  font-size: 1rem;
+}
+
+.caster-stats-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.caster-stats-note {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #555;
+}
+
+/* Calculated value inserted after rules text, e.g. " [230]" */
+.calc-value {
+  font-weight: 600;
+  color: #1f4e79;
+}
+
+/* Field filled in from the spell this one "functions like" */
+.inherited-mark {
+  margin-left: 0.15rem;
+  color: #8b2323;
+  cursor: help;
+}
+
+.stat-row.inherited-note {
+  font-size: 0.85em;
+  font-style: italic;
+  color: #666;
+}
+
 /* Rules glossary: condition definitions referenced by a spell */
 .spell-glossary {
   margin-top: 1rem;
@@ -1117,6 +1171,12 @@ header p {
 
   .spell-components-detail p {
     margin: 0.25rem 0;
+  }
+
+  .caster-stats-note {
+    font-size: 0.75rem;
+    margin: 0 0 0.5rem 0;
+    column-span: all;
   }
 
   .spell-glossary {

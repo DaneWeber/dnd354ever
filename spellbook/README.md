@@ -74,6 +74,25 @@ The app will automatically hide the selection interface when printing, showing o
 - **Quick Selection**: "Select All" / "Deselect All" buttons for each spell level
 - **Persistent Selection**: Your spell selections stay active while browsing
 - **Homebrew Spell Support**: Add your own custom spells with clear visual indicators
+- **Complete Stat Blocks**: Spells that say "This spell functions like X" get their missing stats (components, range, duration, etc.) from X, marked with † and the name of the source spell
+- **Calculated Values**: Enter a caster level and casting ability modifier once per spellbook, and ranges, durations, targets, areas, damage, and save DCs show the result in [brackets] after the rules text, e.g. `Medium (100 ft. + 10 ft./level) [230]`
+- **Rules Glossary**: Conditions a spell mentions (nauseated, fascinated, …) are defined under the spell or in one glossary at the end, or left out
+
+## Calculations in Spell Text
+
+Stat lines and the common "1d6 … per caster level (maximum 10d6)" and "+1 point per caster level (maximum +5)" description phrases are calculated automatically. For other description math, add an HTML comment right after the text it explains, in `spells-srd/srd-spells.md` or a homebrew `.md` file, then run `npm run parse-spells`:
+
+```markdown
+…and the maximum of five missiles at 9th level or higher.<!-- calc: {min(1 + (CL - 1) / 2, 5)} missiles -->
+```
+
+With caster level 5, this prints `…at 9th level or higher. [3 missiles]`. Without a caster level, the comment prints nothing.
+
+- Text in `{braces}` is calculated; the rest is printed as written. With no braces, the whole comment is one calculation: `<!-- calc: CL * 10 -->`.
+- Values: `CL` (caster level), `MOD` (casting ability modifier), `SL` (spell level for the spellbook's class), `DC` (10 + SL + MOD).
+- Operators and functions: `+ - * /`, parentheses, `min`, `max`, `floor`, `ceil`. Division rounds down, as in 3.5.
+- Rates, minimums, and maximums: "one per two levels beyond 1st, maximum five" is `min(1 + (CL - 1) / 2, 5)`; add a minimum with `max(1, …)`.
+- A comment placed right after an automatically calculated phrase replaces that calculation.
 
 ## Adding Homebrew Spells
 

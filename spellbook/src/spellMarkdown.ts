@@ -1,8 +1,27 @@
 import type { GlossaryMode, Spell } from './types';
 import { collectGlossary, findGlossaryEntries } from './references';
+import { getEffectiveSpell, inheritanceSources, type InheritableField } from './inheritance';
+import { annotateDescription, annotateStat, casterContextFor, type CasterStats } from './casterMath';
 
-/** One spell as Markdown, with its glossary content per the chosen mode. */
-export function spellToMarkdown(spell: Spell, heading: string, glossaryMode: GlossaryMode): string {
+export interface SpellMarkdownOptions {
+  glossaryMode: GlossaryMode;
+  caster?: CasterStats;
+}
+
+/**
+ * One spell as Markdown: stat-block gaps filled from its base spell (marked †),
+ * calculated values for the caster, and glossary content per the chosen mode.
+ */
+export function spellToMarkdown(
+  original: Spell,
+  heading: string,
+  { glossaryMode, caster = {} }: SpellMarkdownOptions
+): string {
+  const effective = getEffectiveSpell(original);
+  const spell = effective.spell;
+  const ctx = casterContextFor(spell, caster);
+  const mark = (field: InheritableField) => (effective.inheritedFrom[field] ? ' †' : '');
+
   let markdown = `${heading} ${spell.name}\n\n`;
 
   // School and descriptors
@@ -23,38 +42,43 @@ export function spellToMarkdown(spell: Spell, heading: string, glossaryMode: Glo
   }
 
   // Components and casting details
-  markdown += `- **Components:** ${spell.components}\n`;
-  markdown += `- **Casting Time:** ${spell.castingTime}\n`;
-  markdown += `- **Range:** ${spell.range}\n`;
+  markdown += `- **Components:** ${spell.components}${mark('components')}\n`;
+  markdown += `- **Casting Time:** ${spell.castingTime}${mark('castingTime')}\n`;
+  markdown += `- **Range:** ${annotateStat('range', spell.range, ctx)}${mark('range')}\n`;
 
-  if (spell.target) markdown += `- **Target:** ${spell.target}\n`;
-  if (spell.area) markdown += `- **Area:** ${spell.area}\n`;
-  if (spell.effect) markdown += `- **Effect:** ${spell.effect}\n`;
+  if (spell.target) markdown += `- **Target:** ${annotateStat('target', spell.target, ctx)}${mark('target')}\n`;
+  if (spell.area) markdown += `- **Area:** ${annotateStat('area', spell.area, ctx)}${mark('area')}\n`;
+  if (spell.effect) markdown += `- **Effect:** ${annotateStat('effect', spell.effect, ctx)}${mark('effect')}\n`;
 
-  markdown += `- **Duration:** ${spell.duration}\n`;
-  if (spell.savingThrow && spell.savingThrow.trim()) markdown += `- **Saving Throw:** ${spell.savingThrow}\n`;
-  if (spell.spellResistance && spell.spellResistance.trim()) markdown += `- **Spell Resistance:** ${spell.spellResistance}\n`;
+  markdown += `- **Duration:** ${annotateStat('duration', spell.duration, ctx)}${mark('duration')}\n`;
+  if (spell.savingThrow && spell.savingThrow.trim()) markdown += `- **Saving Throw:** ${annotateStat('savingThrow', spell.savingThrow, ctx)}${mark('savingThrow')}\n`;
+  if (spell.spellResistance && spell.spellResistance.trim()) markdown += `- **Spell Resistance:** ${spell.spellResistance}${mark('spellResistance')}\n`;
+
+  const sources = inheritanceSources(effective);
+  if (sources.length > 0) {
+    markdown += `- † From ${sources.map(source => source.name).join(' and ')}\n`;
+  }
 
   markdown += `\n`;
 
   // Description
-  markdown += `${spell.description}\n\n`;
+  markdown += `${annotateDescription(spell.description, ctx)}\n\n`;
 
   // Additional components
   if (spell.materialComponent) {
-    markdown += `- **Material Component:** ${spell.materialComponent}\n`;
+    markdown += `- **Material Component:** ${spell.materialComponent}${mark('materialComponent')}\n`;
   }
   if (spell.focus) {
-    markdown += `- **Focus:** ${spell.focus}\n`;
+    markdown += `- **Focus:** ${spell.focus}${mark('focus')}\n`;
   }
   if (spell.arcaneFocus) {
-    markdown += `- **Arcane Focus:** ${spell.arcaneFocus}\n`;
+    markdown += `- **Arcane Focus:** ${spell.arcaneFocus}${mark('arcaneFocus')}\n`;
   }
   if (spell.arcaneMaterialComponent) {
-    markdown += `- **Arcane Material Component:** ${spell.arcaneMaterialComponent}\n`;
+    markdown += `- **Arcane Material Component:** ${spell.arcaneMaterialComponent}${mark('arcaneMaterialComponent')}\n`;
   }
   if (spell.xpCost) {
-    markdown += `- **XP Cost:** ${spell.xpCost}\n`;
+    markdown += `- **XP Cost:** ${spell.xpCost}${mark('xpCost')}\n`;
   }
   if (spell.materialComponent || spell.focus || spell.arcaneFocus || spell.arcaneMaterialComponent || spell.xpCost) {
     markdown += `\n`;
