@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Bundled command-line tool and library (npm run build:cli)
+dist-cli

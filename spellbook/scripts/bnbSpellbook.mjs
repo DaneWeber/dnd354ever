@@ -4,7 +4,10 @@
  *
  *   npm run bnb -- ../don-cade.bnb.yaml
  *   npm run bnb -- ../*.bnb.yaml --out ~/spellbooks
- *   node scripts/bnbSpellbook.mjs sheet.bnb.yaml --html
+ *   pnpm exec bnb-spellbook sheet.bnb.yaml --html     (installed in another project)
+ *
+ * `npm run build:cli` bundles this script, the spell data, and everything it
+ * needs into dist-cli/bnb-spellbook.mjs, which runs with no dependencies.
  *
  * Writes <sheet>-spellbook.pdf next to each sheet (or in --out), with the same
  * spell cards and tracker the app prints. A character with more than one
@@ -18,14 +21,13 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
-import { createServer } from 'vite';
+import { pathToFileURL } from 'node:url';
+import { importBeefBrain, describeImport, renderSpellbookHtml, SPELLS } from '../src/standalone.tsx';
 
-const PACKAGE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // `npm run` starts in the package directory; paths given to it are relative to where it was run.
 const CALLER_DIR = process.env.INIT_CWD || process.cwd();
 
-const USAGE = `Usage: npm run bnb -- <sheet.bnb.yaml>... [options]
+const USAGE = `Usage: bnb-spellbook <sheet.bnb.yaml>... [options]
 
 Options:
   --out <dir>        Write files to this directory (default: next to each sheet)
@@ -148,53 +150,40 @@ async function main() {
     );
   }
 
-  const vite = await createServer({
-    root: PACKAGE_DIR,
-    logLevel: 'error',
-    appType: 'custom',
-    server: { middlewareMode: true, hmr: false, ws: false },
-  });
   let failed = false;
-  try {
-    const { importBeefBrain, describeImport, renderSpellbookHtml, SPELLS } =
-      await vite.ssrLoadModule('/src/standalone.tsx');
+  for (const sheet of options.sheets) {
+    const sheetPath = path.resolve(CALLER_DIR, sheet);
+    try {
+      const result = importBeefBrain(fs.readFileSync(sheetPath, 'utf8'), SPELLS);
+      const outDir = options.out ? path.resolve(CALLER_DIR, options.out) : path.dirname(sheetPath);
+      fs.mkdirSync(outDir, { recursive: true });
+      const base = path.basename(sheetPath).replace(/(\.bnb)?\.ya?ml$/i, '');
 
-    for (const sheet of options.sheets) {
-      const sheetPath = path.resolve(CALLER_DIR, sheet);
-      try {
-        const result = importBeefBrain(fs.readFileSync(sheetPath, 'utf8'), SPELLS);
-        const outDir = options.out ? path.resolve(CALLER_DIR, options.out) : path.dirname(sheetPath);
-        fs.mkdirSync(outDir, { recursive: true });
-        const base = path.basename(sheetPath).replace(/(\.bnb)?\.ya?ml$/i, '');
+      console.log(`${sheet}:`);
+      const report = describeImport(result).split('\n');
+      console.log(report.map(line => (line ? `  ${line}` : '')).join('\n'));
 
-        console.log(`${path.relative(CALLER_DIR, sheetPath) || sheetPath}:`);
-        const report = describeImport(result).split('\n');
-        console.log(report.map(line => (line ? `  ${line}` : '')).join('\n'));
+      for (const spellbook of result.spellbooks) {
+        if (options.glossary) spellbook.printOptions = { glossary: options.glossary };
+        const name = result.spellbooks.length > 1
+          ? `${base}-${slug(spellbook.characterClass)}-spellbook`
+          : `${base}-spellbook`;
+        const htmlFile = path.join(outDir, `${name}.html`);
+        fs.writeFileSync(htmlFile, renderSpellbookHtml(spellbook, { tracker: options.tracker }));
 
-        for (const spellbook of result.spellbooks) {
-          if (options.glossary) spellbook.printOptions = { glossary: options.glossary };
-          const name = result.spellbooks.length > 1
-            ? `${base}-${slug(spellbook.characterClass)}-spellbook`
-            : `${base}-spellbook`;
-          const htmlFile = path.join(outDir, `${name}.html`);
-          fs.writeFileSync(htmlFile, renderSpellbookHtml(spellbook, { tracker: options.tracker }));
-
-          if (chrome) {
-            const pdfFile = path.join(outDir, `${name}.pdf`);
-            printToPdf(chrome, htmlFile, pdfFile);
-            fs.rmSync(htmlFile);
-            console.log(`  → ${pdfFile}`);
-          } else {
-            console.log(`  → ${htmlFile}`);
-          }
+        if (chrome) {
+          const pdfFile = path.join(outDir, `${name}.pdf`);
+          printToPdf(chrome, htmlFile, pdfFile);
+          fs.rmSync(htmlFile);
+          console.log(`  → ${pdfFile}`);
+        } else {
+          console.log(`  → ${htmlFile}`);
         }
-      } catch (error) {
-        failed = true;
-        console.error(`${sheet}: ${error.message}`);
       }
+    } catch (error) {
+      failed = true;
+      console.error(`${sheet}: ${error.message}`);
     }
-  } finally {
-    await vite.close();
   }
   if (failed) process.exit(1);
 }

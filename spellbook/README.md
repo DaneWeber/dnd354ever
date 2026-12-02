@@ -107,11 +107,36 @@ Each sheet becomes `<sheet>-spellbook.pdf` with the same spell cards and tracker
 | `--glossary inline\|appendix\|off` | Where condition definitions go (default `inline`) |
 | `--no-tracker` | Leave out the preparation and casting tracker |
 
-Another project, such as BeefBrain, can make spellbooks the same way, from any directory:
+### Use it from another project (BeefBrain)
+
+On every push to `main` that changes the spellbook, the deploy workflow builds the command and a small library into one self-contained file, with no dependencies, and commits it to the [`spellbook-cli`](https://github.com/DaneWeber/dnd354ever/tree/spellbook-cli) branch. Install it from there:
 
 ```bash
-npm --prefix path/to/dnd354ever/spellbook run bnb -- character.bnb.yaml --out build/
+pnpm add -D github:DaneWeber/dnd354ever#spellbook-cli
 ```
+
+The lockfile pins the exact commit; `pnpm update bnb-spellbook` moves to the newest spells and fixes. The package runs no install scripts, so pnpm needs no `allowBuilds` entry for it.
+
+Then make spellbooks in the same build as the character sheets, as a command:
+
+```bash
+pnpm exec bnb-spellbook characters/*.bnb.yaml --out dist/spellbooks          # PDFs
+pnpm exec bnb-spellbook characters/*.bnb.yaml --out dist/spellbooks --html   # pages for GitHub Pages
+```
+
+or from code, which gives you each spellbook as a self-contained HTML page:
+
+```js
+import { renderBeefBrainSheet } from 'bnb-spellbook';
+
+const { spellbooks, report } = renderBeefBrainSheet(fs.readFileSync(sheetPath, 'utf8'));
+for (const { name, characterClass, html } of spellbooks) { /* write html, link it from the sheet */ }
+// report.guessed and report.unmatched list spells worth checking.
+```
+
+The HTML pages work as they are on a GitHub Pages site and print from any browser. For PDFs in GitHub Actions, the `ubuntu-latest` runners already have Chrome installed.
+
+To try the package locally, `npm run pack:cli -- <dir>` lays it out in `<dir>`.
 
 ## Calculations in Spell Text
 

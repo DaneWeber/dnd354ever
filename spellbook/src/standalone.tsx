@@ -1,15 +1,17 @@
 /* eslint-disable react-refresh/only-export-components -- loaded only by the CLI, never hot-reloaded */
 /**
  * A spellbook as one self-contained HTML page: the same spell cards and
- * tracker the app prints, with the app's styles inlined. Used by
- * scripts/bnbSpellbook.mjs to make PDFs outside the browser; the app itself
- * never loads this file.
+ * tracker the app prints, with the app's styles inlined. The app itself never
+ * loads this file. It is the library other projects get when they install
+ * this package (`npm run build:cli` bundles it into dist-cli/index.mjs), and
+ * scripts/bnbSpellbook.mjs uses it to make PDFs.
  */
 
 import { renderToStaticMarkup } from 'react-dom/server';
 import indexCss from './index.css?raw';
 import appCss from './App.css?raw';
 import type { SavedSpellbook } from './types';
+import { importBeefBrain } from './beefbrain';
 import { SPELLS } from './spellData';
 import { resolvePrintOptions } from './references';
 import { PrintableSpells } from './PrintableSpells';
@@ -17,6 +19,8 @@ import { SpellTracker } from './SpellTracker';
 import { sortSpells } from './spellbookLayout';
 
 export { importBeefBrain, describeImport } from './beefbrain';
+export type { BeefBrainImport } from './beefbrain';
+export type { SavedSpellbook, Spell } from './types';
 export { SPELLS };
 
 export interface StandaloneOptions {
@@ -85,4 +89,22 @@ ${body}
 </body>
 </html>
 `;
+}
+
+/**
+ * Every spellbook for a BeefBrain character sheet, as HTML pages, from the
+ * text of its .bnb.yaml file. `report` lists spells matched by a guess or not
+ * found. Throws if the text is not a character sheet with spells.
+ */
+export function renderBeefBrainSheet(yamlText: string, options: StandaloneOptions = {}) {
+  const result = importBeefBrain(yamlText, SPELLS);
+  return {
+    characterName: result.characterName,
+    spellbooks: result.spellbooks.map(spellbook => ({
+      name: spellbook.name,
+      characterClass: spellbook.characterClass!,
+      html: renderSpellbookHtml(spellbook, options),
+    })),
+    report: { guessed: result.guessed, unmatched: result.unmatched },
+  };
 }
