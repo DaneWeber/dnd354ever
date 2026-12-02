@@ -76,7 +76,42 @@ The app will automatically hide the selection interface when printing, showing o
 - **Homebrew Spell Support**: Add your own custom spells with clear visual indicators
 - **Complete Stat Blocks**: Spells that say "This spell functions like X" get their missing stats (components, range, duration, etc.) from X, marked with † and the name of the source spell
 - **Calculated Values**: Enter a caster level and casting ability modifier once per spellbook, and ranges, durations, targets, areas, damage, and save DCs show the result in [brackets] after the rules text, e.g. `Medium (100 ft. + 10 ft./level) [230]`
+- **BeefBrain Import**: Create a spellbook from a BeefBrain character sheet, in the app or as a PDF from the command line
 - **Rules Glossary**: Conditions a spell mentions (nauseated, fascinated, …) are defined under the spell or in one glossary at the end, or left out
+
+## BeefBrain Character Sheets
+
+### Import in the app
+
+Open the spellbook manager and click **🐮 Import BeefBrain Character**, then choose a `.bnb.yaml` file. You get a spellbook for each casting class on the sheet, named after the character, with:
+
+- **Spells** from the sheet's `spellbook` list (wizards), else `spells-known` (sorcerers, bards), else `spells-prepared` (clerics, druids)
+- **Caster level** from `caster-level`, and the **casting ability modifier** from the score of `key-ability`
+- **Tracker slots** from `spells-per-day`; domain slots count, so `7+1D` is 8
+
+Spell names don't have to match the app's exactly: `Protection vs. Evil`, `Greater Dispel`, `Command Greater`, `Bigby's Interposing Hand`, and `Blessed Aim [used]` all find their spells. After the import, a message lists any name matched by a guess (an abbreviation or misspelling such as `See Invisible`) and any spell that wasn't found and was left out.
+
+### Make a PDF from the command line
+
+```bash
+npm run bnb -- ../don-cade.bnb.yaml                # → ../don-cade-spellbook.pdf
+npm run bnb -- ../*.bnb.yaml --out ~/spellbooks    # every sheet, into one folder
+```
+
+Each sheet becomes `<sheet>-spellbook.pdf` with the same spell cards and tracker page the app prints (one file per class for a multiclass caster). The PDF is printed by a Chrome, Chromium, or Edge already installed; set `CHROME_PATH` to pick one. Without one, or with `--html`, you get an HTML page to print from any browser.
+
+| Option | |
+| --- | --- |
+| `--out <dir>` | Write files here instead of next to each sheet |
+| `--html` | Write the HTML page, not a PDF |
+| `--glossary inline\|appendix\|off` | Where condition definitions go (default `inline`) |
+| `--no-tracker` | Leave out the preparation and casting tracker |
+
+Another project, such as BeefBrain, can make spellbooks the same way, from any directory:
+
+```bash
+npm --prefix path/to/dnd354ever/spellbook run bnb -- character.bnb.yaml --out build/
+```
 
 ## Calculations in Spell Text
 

@@ -3,8 +3,9 @@ import type { CharacterClass, Spell, SavedSpellbook, GlossaryMode } from './type
 import { ALL_CLASSES } from './types';
 import { SPELLS } from './spellData';
 import { GLOSSARY_MODE_LABELS, resolvePrintOptions } from './references';
-import { GlossaryAppendix } from './GlossaryView';
-import { SpellCard } from './SpellCard';
+import { PrintableSpells } from './PrintableSpells';
+import { SpellTracker } from './SpellTracker';
+import { groupSpellsByLevel, levelName, sortSpells } from './spellbookLayout';
 import type { CasterStats } from './casterMath';
 import { spellToMarkdown, glossaryAppendixToMarkdown } from './spellMarkdown';
 import './App.css';
@@ -243,34 +244,8 @@ function App() {
         markdown += spellToMarkdown(spell, '##', { glossaryMode, caster });
       });
     } else {
-      // Group spells by level for the character class
-      const spellsByLevel = new Map<number, typeof selectedSpellsData>();
-      selectedSpellsData.forEach(spell => {
-        if (spellbook.characterClass && spellbook.characterClass in spell.level) {
-          const level = spell.level[spellbook.characterClass];
-          if (!spellsByLevel.has(level)) {
-            spellsByLevel.set(level, []);
-          }
-          spellsByLevel.get(level)!.push(spell);
-        }
-      });
-
-      // Sort spells within each level alphabetically
-      spellsByLevel.forEach(spells => {
-        spells.sort((a, b) => a.name.localeCompare(b.name));
-      });
-
-      // Add spells grouped by level
-      const sortedLevels = Array.from(spellsByLevel.keys()).sort((a, b) => a - b);
-
-      sortedLevels.forEach(level => {
-        const spells = spellsByLevel.get(level)!;
-        const levelName = level === 0
-          ? (spellbook.characterClass === 'Cleric' || spellbook.characterClass === 'Druid' ? 'Orisons' : 'Cantrips')
-          : `Level ${level}`;
-
-        markdown += `## ${levelName}\n\n`;
-
+      groupSpellsByLevel(selectedSpellsData, spellbook.characterClass ?? '').forEach(([level, spells]) => {
+        markdown += `## ${levelName(level, spellbook.characterClass)}\n\n`;
         spells.forEach(spell => {
           markdown += spellToMarkdown(spell, '###', { glossaryMode, caster });
         });
@@ -311,6 +286,28 @@ function App() {
       } catch (error) {
         alert('Failed to import spellbook. Please check the file format.');
         console.error('Import error:', error);
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  /** Create a spellbook for each casting class on a BeefBrain character sheet, and open the first. */
+  const importBeefBrainSheet = (file: File) => {
+    const reader = new FileReader();
+    reader.onload = async (e) => {
+      try {
+        // Loaded on demand, so the YAML parser stays out of the main bundle.
+        const { importBeefBrain, describeImport } = await import('./beefbrain');
+        const result = importBeefBrain(e.target?.result as string, SPELLS);
+        const [first] = result.spellbooks;
+        setSpellbooks(prev => [...prev, ...result.spellbooks]);
+        setCurrentSpellbookId(first.id);
+        setSelectedClass(first.characterClass);
+        setSelectedSpells(new Set(first.selectedSpells));
+        alert(describeImport(result));
+      } catch (error) {
+        alert(`Failed to import ${file.name}: ${error instanceof Error ? error.message : error}`);
+        console.error('BeefBrain import error:', error);
       }
     };
     reader.readAsText(file);
@@ -414,24 +411,10 @@ function App() {
     updateCurrentSpellbook(selectedClass, newSelected);
   };
 
-  const selectedSpellsData = useMemo(() => {
-    const spells = SPELLS.filter(spell => selectedSpells.has(spell.id));
-
-    if (sortOrder === 'alphabetical') {
-      return spells.sort((a, b) => a.name.localeCompare(b.name));
-    } else {
-      // Sort by level (for the selected class), then alphabetically
-      return spells.sort((a, b) => {
-        if (!selectedClass) return a.name.localeCompare(b.name);
-
-        const levelA = a.level[selectedClass] ?? 99;
-        const levelB = b.level[selectedClass] ?? 99;
-
-        if (levelA !== levelB) return levelA - levelB;
-        return a.name.localeCompare(b.name);
-      });
-    }
-  }, [selectedSpells, sortOrder, selectedClass]);
+  const selectedSpellsData = useMemo(
+    () => sortSpells(SPELLS.filter(spell => selectedSpells.has(spell.id)), sortOrder, selectedClass),
+    [selectedSpells, sortOrder, selectedClass]
+  );
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
@@ -584,6 +567,22 @@ function App() {
                   }}
                 />
               </label>
+              <label
+                className="action-button import-button"
+                title="Create a spellbook from a BeefBrain character sheet (.bnb.yaml)"
+              >
+                🐮 Import BeefBrain Character
+                <input
+                  type="file"
+                  accept=".yaml,.yml"
+                  style={{ display: 'none' }}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) importBeefBrainSheet(file);
+                    e.target.value = ''; // Reset input
+                  }}
+                />
+              </label>
             </div>
 
             <div className="spellbook-list">
@@ -725,7 +724,7 @@ function App() {
             <div key={level} id={`level-${level}`} className="spell-level-group">
               <div className="level-header">
                 <h3>
-                  Level {level} {level === 0 ? `(${selectedClass === 'Cleric' || selectedClass === 'Druid' ? 'Orisons' : 'Cantrips'})` : ''}
+                  Level {level} {level === 0 ? `(${levelName(0, selectedClass)})` : ''}
                 </h3>
                 <button
                   className="toggle-all-button"
@@ -808,31 +807,11 @@ function App() {
             </div>
           </div>
 
-          {(casterStats.casterLevel !== undefined || casterStats.abilityModifier !== undefined) && (
-            <p className="caster-stats-note">
-              [Bracketed] values are calculated for
-              {casterStats.casterLevel !== undefined && ` caster level ${casterStats.casterLevel}`}
-              {casterStats.casterLevel !== undefined && casterStats.abilityModifier !== undefined && ' and'}
-              {casterStats.abilityModifier !== undefined &&
-                ` a casting ability modifier of ${casterStats.abilityModifier >= 0 ? '+' : ''}${casterStats.abilityModifier}`}
-              .
-            </p>
-          )}
-
-          <div className="spell-cards-container">
-            {selectedSpellsData.map(spell => (
-              <SpellCard
-                key={spell.id}
-                spell={spell}
-                glossaryMode={printOptions.glossary}
-                caster={casterStats}
-              />
-            ))}
-          </div>
-
-          {printOptions.glossary === 'appendix' && (
-            <GlossaryAppendix spells={selectedSpellsData} />
-          )}
+          <PrintableSpells
+            spells={selectedSpellsData}
+            glossaryMode={printOptions.glossary}
+            caster={casterStats}
+          />
         </div>
       )}
 
@@ -847,72 +826,12 @@ function App() {
             </div>
           </div>
 
-          <div className="spell-summary-page">
-            <div className="summary-columns-container">
-              {(() => {
-                // Group spells by level for the selected class
-                const spellsByLevel = new Map<number, typeof selectedSpellsData>();
-                selectedSpellsData.forEach(spell => {
-                  if (selectedClass && selectedClass in spell.level) {
-                    const level = spell.level[selectedClass];
-                    if (!spellsByLevel.has(level)) {
-                      spellsByLevel.set(level, []);
-                    }
-                    spellsByLevel.get(level)!.push(spell);
-                  }
-                });
-
-                // Sort spells within each level alphabetically
-                spellsByLevel.forEach(spells => {
-                  spells.sort((a, b) => a.name.localeCompare(b.name));
-                });
-
-                const sortedLevels = Array.from(spellsByLevel.keys()).sort((a, b) => a - b);
-
-                return sortedLevels.map(level => {
-                  const spells = spellsByLevel.get(level)!;
-                  const levelName = level === 0
-                    ? (selectedClass === 'Cleric' || selectedClass === 'Druid' ? 'Orisons' : 'Cantrips')
-                    : `Level ${level}`;
-
-                  const currentSlots = currentSpellbook?.spellSlots?.[level];
-
-                  return (
-                    <div key={level} className="summary-level-group-outer">
-                      <div key={level} className="summary-level-group">
-                        <div className="summary-level-header">
-                          <h3>{levelName}</h3>
-                          <div className="spell-slots-input no-print">
-                            <label htmlFor={`slots-${level}`}>Slots:</label>
-                            <input
-                              id={`slots-${level}`}
-                              type="number"
-                              min="0"
-                              value={currentSlots ?? ''}
-                              onChange={(e) => updateSpellSlots(level, e.target.value)}
-                              placeholder="#"
-                              className="slots-number-input"
-                            />
-                          </div>
-                          <div className="spell-slots-display print-only">
-                            Slots: {currentSlots ?? '___'}
-                          </div>
-                        </div>
-                        <div className="summary-spell-list">
-                          {spells.map(spell => (
-                            <div key={spell.id} className="summary-spell-row">
-                              <span className="summary-spell-name">{spell.name}</span>
-                              <span className="summary-usage-field" aria-label="Used versus prepared">&nbsp;&nbsp;/&nbsp;&nbsp;</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                });
-              })()}
-            </div>
-          </div>
+          <SpellTracker
+            spells={selectedSpellsData}
+            characterClass={selectedClass}
+            spellSlots={currentSpellbook?.spellSlots}
+            onSlotsChange={updateSpellSlots}
+          />
         </div>
       )}
 
