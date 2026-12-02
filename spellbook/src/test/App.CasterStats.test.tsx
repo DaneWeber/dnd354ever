@@ -43,7 +43,7 @@ describe('App Component - Caster Stats', () => {
     render(<App />);
 
     expect(statRow('Range')).toBe('Range: Medium (100 ft. + 10 ft./level) [230]');
-    expect(statRow('Duration')).toBe('Duration: Concentration +1 round/ level [13] (D)');
+    expect(statRow('Duration')).toBe('Duration: Concentration +1 round/level [13] (D)');
     expect(statRow('Saving Throw')).toBe('Saving Throw: Will negates [18]');
     expect(screen.getByText(/calculated for caster level 13 and a casting ability modifier of \+4/)).toBeInTheDocument();
   });
