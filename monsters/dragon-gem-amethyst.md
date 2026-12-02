@@ -29,7 +29,7 @@ Very-Young-Amethyst-Gem-Dragon:
   Grapple: +11
   Attack: 1 Bite +11, 2 claws +6, 2 wings +6 melee
   Damage: 1 bite 1d8+2, 2 claws 1d6+1, 2 wings 1d4+1
-  Special Attacks/Actions: Breath Weapon 4d8 (Reflex DC 16)
+  Special Attacks/Actions: Breath Weapon 60 ft line for 4d8 force damage (Reflex DC 16)
   Abilities: Str 15, Dex 12, Con 13, Int 10, Wis 11, Cha 10
   Special Qualities: Force resistant, planar travel, poison immunity
   Feats: #Feats: 4
@@ -85,7 +85,7 @@ Young-Amethyst-Gem-Dragon:
   Grapple: +15
   Attack: 1 Bite +15, 2 claws +10, 2 wings +10 melee
   Damage: 1 bite 1d8+3, 2 claws 1d6+1, 2 wings 1d4+1, Breath weapon 6d8 (18)
-  Special Attacks/Actions: Breath Weapon 4d8 (Reflex DC 18)
+  Special Attacks/Actions: Breath Weapon 60 ft line for 6d8 force damage (Reflex DC 18 half)
   Abilities: Str 17, Dex 12, Con 15, Int 12, Wis 13, Cha 12
   Special Qualities: Force resistant, planar travel, poison immunity
   Feats: #Feats: 5
