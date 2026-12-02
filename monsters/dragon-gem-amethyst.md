@@ -58,6 +58,8 @@ Very-Young-Amethyst-Gem-Dragon:
 
 **Keen Senses (Ex):** A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light. It also has darkvision out to 120 feet.
 
+**Force Resistant (Ex):** An amethyst dragon gains a +4 bonus on saveing throws against force-based effects such as _magic missile_.
+
 **Planar Travel (Su):** Gem dragons have the innate ability to pass instantly between the Material Plane and the Inner Planes, where they often make their homes.
 
 ## Young Amethyst Gem Dragon
@@ -111,6 +113,8 @@ Young-Amethyst-Gem-Dragon:
 **Blindsense (Ex):** Dragons can pinpoint creatures within a distance of 60 feet. Opponents the dragon can’t actually see still have total concealment against the dragon.
 
 **Keen Senses (Ex):** A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light. It also has darkvision out to 120 feet.
+
+**Force Resistant (Ex):** An amethyst dragon gains a +4 bonus on saveing throws against force-based effects such as _magic missile_.
 
 **Planar Travel (Su):** Gem dragons have the innate ability to pass instantly between the Material Plane and the Inner Planes, where they often make their homes.
 
