@@ -11,11 +11,13 @@ Young-Amethyst-Gem-Dragon:
   Type: Medium Dragon (Earth)
   Alignment: Always neutral
   Initiative: +1 (Dex)
-  Senses: blindsense 180 ft., darkvision 600 ft., and low-light vision
+  Senses: blindsense 60 ft., darkvision 120 ft., and keen senses
   Languages: Draconic
   AC: 22 (+11 natural, +1 Dex), touch 12, flat-footed 21
   Hit Dice: 12d12+24 (102 hp)
-  Fort +10, Ref +8, Will +9
+  DR: 5/magic
+  Resist: fire 15
+  Saves: Fort +10, Ref +8, Will +9
   Speed: 40 ft., fly 150 ft. (poor), burrow 20 ft., swim 10 ft.
   Space: 5 ft./5 ft.
   Base Attack: +12
@@ -28,7 +30,7 @@ Young-Amethyst-Gem-Dragon:
   Feats: #Feats: 5
   Skills: #Skill points: 18
   Advancement: 13-14 HD (Medium-size)
-  Level Adjustment: 14
+  Level Adjustment: +5
   Climate/Terrain: Inner Planes, underground
   Organization: Solitary or clutch (2-5)
   Treasure/Possessions: Double Standard
@@ -49,10 +51,16 @@ Young-Amethyst-Gem-Dragon:
 
 **Spell Resistance (Ex):** As dragons age, they become more resistant to spells and spell-like abilities, as listed in the variety descriptions
 
-**Blindsight (Ex):** A dragon can ascertain creatures by non-visual means (mostly hearing and scent, but also by noticing vibration and other environmental clues) with a range of 90 feet.
+**Blindsense (Ex):** Dragons can pinpoint creatures within a distance of 60 feet. Opponents the dragon can’t actually see still have total concealment against the dragon.
 
-**Keen Senses (Ex):** A dragon sees four times as well a human in low-light conditions and twice as well in normal light. It also has darkvision with a range of 300 feet.
+**Keen Senses (Ex):** A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light. It also has darkvision out to 120 feet.
+
+**Planar Travel (Su):** Gem dragons have the innate ability to pass instantly between the Material Plane and the Inner Planes, where they often make their homes.
 
 ### Earth Subtype
 
 This subtype usually is used for elementals and outsiders with a connection to the Elemental Plane of Earth. Earth creatures usually have burrow speeds, and most earth creatures can burrow through solid rock.
+
+## 3.5e Conversion Notes
+
+Dragon, Amethyst: Dragon; Young adult 5/magic; Mature adult 10/magic; Very old 15/magic; Wyrm 20/magic; LA Wyrmling: +4, very young: +4, young: +5; Refer to Monster Manual entry on true dragons for introductory material. Gem dragons have psionics, planar travel, and fire resistance 15, and otherwise conform to the Monster Manual. Increase Challenge Rating at each age category by +1. Amethyst Telekinesis (Sp): In addition to the effects described, an amethyst great wyrm can use the combat maneuver application of telekinesis, using its Hit Dice as its caster level. Skills: These skills are available to amethyst dragons at 1 skill point per rank: Bluff, Hide, and Move Silently. These are in addition to the skills noted in the Monster Manual as class skills for all dragons.
