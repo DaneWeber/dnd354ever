@@ -1,0 +1,27 @@
+{
+  "name": "bnb-spellbook",
+  "version": "1.0.0",
+  "description": "Printable D&D 3.5 spellbooks, including from BeefBrain character sheets",
+  "type": "module",
+  "bin": {
+    "bnb-spellbook": "dist-cli/bnb-spellbook.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./bnb-spellbook.d.ts",
+      "default": "./dist-cli/index.mjs"
+    }
+  },
+  "files": [
+    "dist-cli",
+    "bnb-spellbook.d.ts"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DaneWeber/dnd354ever.git",
+    "directory": "spellbook"
+  }
+}
