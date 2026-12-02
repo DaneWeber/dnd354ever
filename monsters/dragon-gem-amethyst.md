@@ -22,7 +22,7 @@ Very-Young-Amethyst-Gem-Dragon:
   DR: 5/magic
   Resist: fire 15
   Immune: sleep, paralysis, poison
-  Saves: Fort +8, Ref +6, Will +6
+  Saves: Fort +8, Ref +6, Will +6 (+4 vs. force)
   Speed: 40 ft., fly 150 ft. (poor), burrow 20 ft., swim 10 ft.
   Space: 5 ft./5 ft.
   Base Attack: +9
@@ -58,7 +58,7 @@ Very-Young-Amethyst-Gem-Dragon:
 
 **Keen Senses (Ex):** A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light. It also has darkvision out to 120 feet.
 
-**Force Resistant (Ex):** An amethyst dragon gains a +4 bonus on saveing throws against force-based effects such as _magic missile_.
+**Force Resistant (Ex):** An amethyst dragon gains a +4 bonus on saving throws against force-based effects such as _magic missile_.
 
 **Planar Travel (Su):** Gem dragons have the innate ability to pass instantly between the Material Plane and the Inner Planes, where they often make their homes.
 
@@ -78,7 +78,7 @@ Young-Amethyst-Gem-Dragon:
   DR: 5/magic
   Resist: fire 15
   Immune: sleep, paralysis, poison
-  Saves: Fort +10, Ref +8, Will +9
+  Saves: Fort +10, Ref +8, Will +9 (+4 vs. force)
   Speed: 40 ft., fly 150 ft. (poor), burrow 20 ft., swim 10 ft.
   Space: 5 ft./5 ft.
   Base Attack: +12
@@ -114,7 +114,7 @@ Young-Amethyst-Gem-Dragon:
 
 **Keen Senses (Ex):** A dragon sees four times as well as a human in shadowy illumination and twice as well in normal light. It also has darkvision out to 120 feet.
 
-**Force Resistant (Ex):** An amethyst dragon gains a +4 bonus on saveing throws against force-based effects such as _magic missile_.
+**Force Resistant (Ex):** An amethyst dragon gains a +4 bonus on saving throws against force-based effects such as _magic missile_.
 
 **Planar Travel (Su):** Gem dragons have the innate ability to pass instantly between the Material Plane and the Inner Planes, where they often make their homes.
 
