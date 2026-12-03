@@ -19,7 +19,6 @@ Very-Young-Amethyst-Gem-Dragon:
   Languages: Draconic
   AC: 19 (+8 natural, +1 Dex), touch 11, flat-footed 18
   Hit Dice: 9d12+9 (76 hp)
-  DR: 5/magic
   Resist: fire 15
   Immune: sleep, paralysis, poison
   Saves: Fort +8, Ref +6, Will +6 (+4 vs. force)
@@ -75,7 +74,6 @@ Young-Amethyst-Gem-Dragon:
   Languages: Draconic
   AC: 22 (+11 natural, +1 Dex), touch 12, flat-footed 21
   Hit Dice: 12d12+24 (102 hp)
-  DR: 5/magic
   Resist: fire 15
   Immune: sleep, paralysis, poison
   Saves: Fort +10, Ref +8, Will +9 (+4 vs. force)
